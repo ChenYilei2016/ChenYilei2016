@@ -16,7 +16,7 @@ text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaH
 <text x="36" y="205" font-size="12" font-weight="600" class="mono cap" text-anchor="start" style="fill:#6bd4ff">JAVA   /   API   /   C++</text>
 <path d="M36 235L864 235" stroke="#2b405d"/>
 <text x="36" y="255" font-size="10" font-weight="600" class="mono cap" text-anchor="start" style="fill:#95a8c3">PUBLIC METRICS   /   2026-12-10</text>
-<text x="36" y="294" font-size="30" font-weight="700" class="mono" text-anchor="start" style="fill:#eef6ff">67</text>
+<text x="36" y="294" font-size="30" font-weight="700" class="mono" text-anchor="start" style="fill:#eef6ff">68</text>
 <text x="36" y="314" font-size="13" font-weight="400" class="" text-anchor="start" style="fill:#c0cfe4">公开仓库</text>
 <text x="308" y="294" font-size="30" font-weight="700" class="mono" text-anchor="start" style="fill:#eef6ff">122</text>
 <text x="308" y="314" font-size="13" font-weight="400" class="" text-anchor="start" style="fill:#c0cfe4">年度活跃日</text>
