@@ -1,0 +1,21 @@
+query($login: String!) {
+  user(login: $login) {
+    login
+    createdAt
+    followers { totalCount }
+    repositories(privacy: PUBLIC, ownerAffiliations: OWNER) { totalCount }
+    console: repository(name: "maintain-console-public") { ...Card }
+    gateway: repository(name: "cyl-openplatform") { ...Card }
+    plugin: repository(name: "mysql2h2-plus") { ...Card }
+    game: repository(name: "MyTankWar") { ...Card }
+    replay: repository(name: "cyl-bili-replay-submit") { ...Card }
+    context: repository(name: "x-reply-context") { ...Card }
+  }
+}
+fragment Card on Repository {
+  nameWithOwner
+  isPrivate
+  isFork
+  stargazerCount
+  primaryLanguage { name }
+}

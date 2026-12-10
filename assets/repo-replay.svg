@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="159" viewBox="0 0 438 159" role="img"><title>cyl-bili-replay-submit · 将 B 站录像回放按两小时分片并投稿。</title><style>
+:root{--bg:#0a1221;--ink:#eef6ff;--sub:#c0cfe4;--muted:#95a8c3;--line:#2b405d;--grid:#20344b;
+--panel:#101d31;--accent:#6bd4ff;--teal:#6ef5cb;--warm:#ffb878;--tint:#163448;--glow:#244981}
+text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#eef6ff}
+.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.2px}
+</style>
+<rect x="1" y="1" width="436" height="157" rx="10" fill="#0a1221" stroke="#2b405d"/><path d="M16 1h40 M437 132v12l-7 7" fill="none" stroke="#6bd4ff" opacity=".65"/>
+<rect x="19" y="15" width="101.3" height="23" rx="11" fill="#163448"/>
+<text x="29" y="31" font-size="11" font-weight="680" class="mono cap" text-anchor="start" style="fill:#6bd4ff">VIDEO TOOLS</text>
+<text x="416" y="32" font-size="15" font-weight="550" class="mono" text-anchor="end" style="fill:#95a8c3">☆ 1   ↗</text>
+<rect x="20" y="53" width="3" height="21" rx="1" fill="#6ef5cb"/>
+<text x="31" y="70" font-size="17" font-weight="680" class="mono" text-anchor="start" style="fill:#eef6ff">cyl-bili-replay-submit</text>
+<text x="21" y="100" font-size="14" font-weight="400" class="" text-anchor="start" style="fill:#c0cfe4">将 B 站录像回放按两小时分片并投稿。</text>
+<path d="M20 118L418 118" stroke="#2b405d"/>
+<circle cx="24" cy="139" r="4" fill="#f3ce61"/>
+<text x="35" y="144" font-size="13" font-weight="650" class="mono" text-anchor="start" style="fill:#eef6ff">JavaScript</text>
+<text x="415" y="144" font-size="12" font-weight="550" class="mono" text-anchor="end" style="fill:#95a8c3">ChenYilei2016</text>
+<g transform="translate(366 44)"><rect width="46" height="42" rx="7" fill="#10273b"/><path transform="translate(5 2)" d="M2 7h33v24H2z M2 14h33 M8 7l4 7m5-7 4 7m5-7 4 7 M15 18l7 4-7 4z" fill="none" stroke="#79d9df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

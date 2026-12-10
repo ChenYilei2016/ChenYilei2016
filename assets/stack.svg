@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="128" viewBox="0 0 900 128" role="img"><title>Java、数据存储和开发工具</title><style>
+:root{--bg:#0a1221;--ink:#eef6ff;--sub:#c0cfe4;--muted:#95a8c3;--line:#2b405d;--grid:#20344b;
+--panel:#101d31;--accent:#6bd4ff;--teal:#6ef5cb;--warm:#ffb878;--tint:#163448;--glow:#244981}
+text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#eef6ff}
+.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.2px}
+</style>
+<rect x="1" y="1" width="898" height="126" rx="10" fill="#0a1221" stroke="#2b405d"/><path d="M16 1h40 M899 101v12l-7 7" fill="none" stroke="#6bd4ff" opacity=".65"/>
+<rect x="15" y="13" width="281" height="102" rx="8" fill="#101d31" stroke="#2b405d"/>
+<text x="28" y="36" font-size="11" font-weight="700" class="mono cap" text-anchor="start" style="fill:#6bd4ff">BACKEND</text>
+<text x="284" y="36" font-size="14" font-weight="550" class="" text-anchor="end" style="fill:#c0cfe4">后端服务</text>
+<rect x="28" y="61" width="56" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="37" cy="73" r="3" fill="#6ef5cb"/>
+<text x="44" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">Java</text>
+<rect x="91" y="61" width="112" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="100" cy="73" r="3" fill="#6ef5cb"/>
+<text x="107" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">Spring Boot</text>
+<rect x="309" y="13" width="281" height="102" rx="8" fill="#101d31" stroke="#2b405d"/>
+<text x="322" y="36" font-size="11" font-weight="700" class="mono cap" text-anchor="start" style="fill:#6bd4ff">DATA</text>
+<text x="578" y="36" font-size="14" font-weight="550" class="" text-anchor="end" style="fill:#c0cfe4">数据存储</text>
+<rect x="322" y="61" width="48" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="331" cy="73" r="3" fill="#6ef5cb"/>
+<text x="338" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">SQL</text>
+<rect x="377" y="61" width="64" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="386" cy="73" r="3" fill="#6ef5cb"/>
+<text x="393" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">MySQL</text>
+<rect x="448" y="61" width="64" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="457" cy="73" r="3" fill="#6ef5cb"/>
+<text x="464" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">Redis</text>
+<rect x="603" y="13" width="281" height="102" rx="8" fill="#101d31" stroke="#2b405d"/>
+<text x="616" y="36" font-size="11" font-weight="700" class="mono cap" text-anchor="start" style="fill:#6bd4ff">CLIENT</text>
+<text x="872" y="36" font-size="14" font-weight="550" class="" text-anchor="end" style="fill:#c0cfe4">工具与游戏</text>
+<rect x="616" y="61" width="56" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="625" cy="73" r="3" fill="#6ef5cb"/>
+<text x="632" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">IDEA</text>
+<rect x="679" y="61" width="40" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="688" cy="73" r="3" fill="#6ef5cb"/>
+<text x="695" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">Qt</text>
+<rect x="726" y="61" width="48" height="24" rx="6" fill="#0a1221" stroke="#2b405d"/>
+<circle cx="735" cy="73" r="3" fill="#6ef5cb"/>
+<text x="742" y="78" font-size="12" font-weight="600" class="mono" text-anchor="start" style="fill:#eef6ff">C++</text>
+</svg>

@@ -1,0 +1,27 @@
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/cover-mobile.svg"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/cover.svg" alt="ChenYilei2016 · 后端工程、开发工具与联网游戏" width="900"></picture></p>
+
+<p align="center"><a href="#activity">工程数据</a> &nbsp;·&nbsp; <a href="#projects">精选项目</a> &nbsp;·&nbsp; <a href="#stack">技术栈</a> &nbsp;·&nbsp; <a href="#calendar">贡献轨迹</a></p>
+
+<a name="activity"></a>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-activity-mobile.svg"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-activity.svg" alt="工程数据与语言分布" width="900"></picture></p>
+
+<p align="center"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/activity.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/activity.svg" alt="近一年公开活跃日"></picture> <picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/languages.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/languages.svg" alt="精选项目主语言"></picture></p>
+
+<a name="projects"></a>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-projects-mobile.svg"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-projects.svg" alt="精选开源项目" width="900"></picture></p>
+
+<p align="center"><a href="https://github.com/ChenYilei2016/maintain-console-public"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-console.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-console.svg" alt="ChenYilei2016/maintain-console-public · 远程运行 Groovy 脚本，查看 Java 服务的运行状态。"></picture></a> <a href="https://github.com/ChenYilei2016/cyl-openplatform"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-gateway.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-gateway.svg" alt="ChenYilei2016/cyl-openplatform · 从接口配置到租户授权，跟踪 API 的每一次调用。"></picture></a></p>
+
+<p align="center"><a href="https://github.com/ChenYilei2016/mysql2h2-plus"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-plugin.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-plugin.svg" alt="ChenYilei2016/mysql2h2-plus · 在 IntelliJ IDEA 中把 MySQL 建表语句转换为 H2。"></picture></a> <a href="https://github.com/ChenYilei2016/MyTankWar"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-game.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-game.svg" alt="ChenYilei2016/MyTankWar · 用 C++ 和 Qt 构建的多人联网坦克游戏。"></picture></a></p>
+
+<p align="center"><a href="https://github.com/ChenYilei2016/cyl-bili-replay-submit"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-replay.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-replay.svg" alt="ChenYilei2016/cyl-bili-replay-submit · 将 B 站录像回放按两小时分片并投稿。"></picture></a> <a href="https://github.com/ChenYilei2016/x-reply-context"><picture><source media="(min-width: 680px) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-context.svg 1.38x"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/repo-context.svg" alt="ChenYilei2016/x-reply-context · 在 X 的通知和回复中查看对话上下文。"></picture></a></p>
+
+<a name="stack"></a>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-stack-mobile.svg"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-stack.svg" alt="核心技术栈" width="900"></picture></p>
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/stack-mobile.svg"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/stack.svg" alt="技术栈矩阵" width="900"></picture></p>
+
+<a name="calendar"></a>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-calendar-mobile.svg"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/section-calendar.svg" alt="年度贡献轨迹" width="900"></picture></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/contributions.svg" alt="年度公开贡献日历与贪吃蛇" width="900"></p>
