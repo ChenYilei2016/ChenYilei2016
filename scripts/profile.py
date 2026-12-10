@@ -11,6 +11,7 @@ from contributions import CalendarParser
 from contributions import render as snake
 
 ASSETS = Path("assets")
+PROFILE_BIO = "前阿里 Java 开发，AI 重度病友。"
 PROJECTS = {
     "console": ("JVM CONSOLE", "远程运行 Groovy 脚本，查看 Java 服务的运行状态。"),
     "gateway": ("API GATEWAY", "从接口配置到租户授权，跟踪 API 的每一次调用。"),
@@ -124,7 +125,7 @@ def cover(user, metrics, end, mobile=False):
         label(
             x,
             103 if mobile else 145,
-            "写 Java 服务，做开发工具，也开发联网游戏。",
+            PROFILE_BIO,
             15 if mobile else 18,
             weight=650,
         ),
@@ -409,7 +410,7 @@ def build(user, days):
         return f'<a name="{key}"></a>\n' + row(picture("section-" + key, title))
 
     readme = [
-        row(picture("cover", user["login"] + " · 后端工程与开发工具", mobile=True)),
+        row(picture("cover", user["login"] + " · " + PROFILE_BIO, mobile=True)),
         row(
             " &nbsp;·&nbsp; ".join(
                 f'<a href="#{key}">{title}</a>'

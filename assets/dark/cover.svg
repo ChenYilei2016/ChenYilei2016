@@ -6,7 +6,7 @@
 <circle cx="39" cy="40" r="3" fill="#65d6bc"/>
 <text x="51" y="44" font-size="11" font-weight="650" class="mono cap" text-anchor="start" style="fill:#9cacc2">GITHUB   ·   SINCE 2017</text>
 <text x="36" y="106" font-size="45" font-weight="690" class="" text-anchor="start" style="fill:#e7eef9">ChenYilei2016</text>
-<text x="36" y="145" font-size="18" font-weight="650" class="" text-anchor="start" style="fill:#e7eef9">写 Java 服务，做开发工具，也开发联网游戏。</text>
+<text x="36" y="145" font-size="18" font-weight="650" class="" text-anchor="start" style="fill:#e7eef9">前阿里 Java 开发，AI 重度病友。</text>
 <text x="36" y="174" font-size="14" font-weight="400" class="" text-anchor="start" style="fill:#bfcee1">后端工程 · API 开放平台 · IDE 插件 · 游戏开发</text>
 <rect x="36" y="199" width="56" height="23" rx="11.5" fill="#193248" stroke="#324258"/><text x="46" y="215" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#72caff">Java</text>
 <rect x="100" y="199" width="47" height="23" rx="11.5" fill="#193248" stroke="#324258"/><text x="110" y="215" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#72caff">API</text>

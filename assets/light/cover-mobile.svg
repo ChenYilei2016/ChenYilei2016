@@ -6,7 +6,7 @@
 <circle cx="25" cy="26" r="3" fill="#147f74"/>
 <text x="37" y="30" font-size="11" font-weight="650" class="mono cap" text-anchor="start" style="fill:#5a6e89">GITHUB   ·   SINCE 2017</text>
 <text x="22" y="72" font-size="37" font-weight="690" class="" text-anchor="start" style="fill:#17233a">ChenYilei2016</text>
-<text x="22" y="103" font-size="15" font-weight="650" class="" text-anchor="start" style="fill:#17233a">写 Java 服务，做开发工具，也开发联网游戏。</text>
+<text x="22" y="103" font-size="15" font-weight="650" class="" text-anchor="start" style="fill:#17233a">前阿里 Java 开发，AI 重度病友。</text>
 <rect x="22" y="117" width="56" height="23" rx="11.5" fill="#e8f4fb" stroke="#d4dfeb"/><text x="32" y="133" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#147bb2">Java</text>
 <rect x="86" y="117" width="47" height="23" rx="11.5" fill="#e8f4fb" stroke="#d4dfeb"/><text x="96" y="133" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#147bb2">API</text>
 <rect x="141" y="117" width="90" height="23" rx="11.5" fill="#e8f4fb" stroke="#d4dfeb"/><text x="151" y="133" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#147bb2">IDE Tools</text>
