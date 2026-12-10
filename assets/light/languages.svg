@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="244" viewBox="0 0 438 244" role="img"><title>精选项目语言分布和仓库统计</title><style>text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#17233a}
+.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.1px}</style>
+<rect x="1" y="1" width="436" height="242" rx="13" fill="#ffffff" stroke="#d4dfeb"/>
+<circle cx="23" cy="25" r="3" fill="#147bb2"/>
+<text x="33" y="29" font-size="11" font-weight="650" class="mono cap" text-anchor="start" style="fill:#5a6e89">LANGUAGES</text>
+<text x="417" y="29" font-size="12" font-weight="550" class="" text-anchor="end" style="fill:#5a6e89">精选项目主语言</text>
+<text x="20" y="76" font-size="36" font-weight="700" class="mono" text-anchor="start" style="fill:#17233a">3</text>
+<text x="48" y="73" font-size="14" font-weight="400" class="" text-anchor="start" style="fill:#43546f">种语言</text>
+<rect x="21.0" y="92" width="196.0" height="11" rx="2" fill="#b76d38"/>
+<circle cx="24" cy="125" r="4" fill="#b76d38"/>
+<text x="34" y="130" font-size="13" font-weight="600" class="" text-anchor="start" style="fill:#17233a">Java</text>
+<text x="202" y="130" font-size="12" font-weight="550" class="mono" text-anchor="end" style="fill:#5a6e89">50%</text>
+<rect x="219.0" y="92" width="130.0" height="11" rx="2" fill="#dab535"/>
+<circle cx="226" cy="125" r="4" fill="#dab535"/>
+<text x="236" y="130" font-size="13" font-weight="600" class="" text-anchor="start" style="fill:#17233a">JavaScript</text>
+<text x="404" y="130" font-size="12" font-weight="550" class="mono" text-anchor="end" style="fill:#5a6e89">33%</text>
+<rect x="351.0" y="92" width="64.0" height="11" rx="2" fill="#417bb6"/>
+<circle cx="24" cy="146" r="4" fill="#417bb6"/>
+<text x="34" y="151" font-size="13" font-weight="600" class="" text-anchor="start" style="fill:#17233a">C++</text>
+<text x="202" y="151" font-size="12" font-weight="550" class="mono" text-anchor="end" style="fill:#5a6e89">17%</text>
+<path d="M20 182L418 182" stroke="#d4dfeb"/>
+<text x="23" y="209" font-size="18" font-weight="650" class="mono" text-anchor="start" style="fill:#17233a">111</text>
+<text x="23" y="229" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#5a6e89">精选项目 Stars</text>
+<path d="M150 195L150 229" stroke="#d4dfeb"/>
+<text x="160" y="209" font-size="18" font-weight="650" class="mono" text-anchor="start" style="fill:#147f74">14</text>
+<text x="160" y="229" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#5a6e89">精选项目 Forks</text>
+<path d="M287 195L287 229" stroke="#d4dfeb"/>
+<text x="297" y="209" font-size="18" font-weight="650" class="mono" text-anchor="start" style="fill:#17233a">6</text>
+<text x="297" y="229" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#5a6e89">精选仓库</text>
+</svg>

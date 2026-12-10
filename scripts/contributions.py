@@ -16,17 +16,18 @@ class CalendarParser(HTMLParser):
             self.days[date.fromisoformat(fields["data-date"])] = int(fields["data-level"])
 
 
-def render(days):
+def render(days, dark=False):
     dates = sorted(days)
     if not (350 <= len(dates) <= 380) or (dates[-1] - dates[0]).days + 1 != len(dates):
         raise ValueError("Expected a complete yearly GitHub contribution calendar")
     sunday = dates[0] - timedelta(days=(dates[0].weekday() + 1) % 7)
-    colors = ["var(--empty)", "#2e675e", "#33917a", "#55bc9d", "#7fe1bb"]
+    background, empty, ink, head = ("#101925", "#243347", "#c0cde0", "#73caff") if dark else ("#f8fafc", "#e3eaf0", "#43546f", "#137cb1")
+    colors = [empty, "#a1d7c3", "#65b99a", "#31896e", "#1d6b56"]
     active = sum(level > 0 for level in days.values())
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 205" role="img" aria-label="年度贡献轨迹">',
-             '<style>:root{--bg:#0a1221;--empty:#1b2d41;--ink:#c0cfe4;--snake:#74d9ff}@media(prefers-color-scheme:dark){:root{--bg:#152536;--empty:#2c4250;--ink:#d6e6ee;--snake:#60d7de}}@media(prefers-reduced-motion:reduce){.snake{display:none}.day{opacity:1!important}}</style>',
-             '<rect width="920" height="205" rx="14" fill="var(--bg)"/>',
-             f'<text x="28" y="35" fill="var(--ink)" font-family="sans-serif" font-size="17">{dates[0]:%Y.%m.%d} — {dates[-1]:%Y.%m.%d}　·　{active} 个活跃日</text>']
+             '<style>@media(prefers-reduced-motion:reduce){.snake{display:none}.day{opacity:1!important}}</style>',
+             f'<rect width="920" height="205" rx="14" fill="{background}"/>',
+             f'<text x="28" y="35" fill="{ink}" font-family="sans-serif" font-size="17">{dates[0]:%Y.%m.%d} — {dates[-1]:%Y.%m.%d}　·　{active} 个活跃日</text>']
     route = [(16, 65)]
     length = 0
     arrivals = {}
@@ -58,8 +59,8 @@ def render(days):
             parts.append(f'<animate attributeName="opacity" calcMode="discrete" values="1;0.24;1" keyTimes="0;{fraction:.6f};1" dur="15s" repeatCount="indefinite"/>')
         parts.append('</rect>')
     path = 'M' + ' L'.join(f'{x} {y}' for x, y in route)
-    parts.extend([f'<g class="snake"><path d="{path}" fill="none" stroke="var(--snake)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="23 {length + 32}"><animate attributeName="stroke-dashoffset" from="23" to="{23-length}" dur="15s" repeatCount="indefinite"/></path>',
-                  f'<g><animateMotion path="{path}" rotate="auto" dur="15s" repeatCount="indefinite"/><ellipse rx="6" ry="5" fill="var(--snake)"/><circle cx="2" cy="-2" r="1.1" fill="#342818"/></g></g>',
+    parts.extend([f'<g class="snake"><path d="{path}" fill="none" stroke="{head}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="23 {length + 32}"><animate attributeName="stroke-dashoffset" from="23" to="{23-length}" dur="15s" repeatCount="indefinite"/></path>',
+                  f'<g><animateMotion path="{path}" rotate="auto" dur="15s" repeatCount="indefinite"/><ellipse rx="6" ry="5" fill="{head}"/><circle cx="2" cy="-2" r="1.1" fill="#342818"/></g></g>',
                   '</svg>'])
     return '\n'.join(parts) + '\n'
 

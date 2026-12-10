@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="164" viewBox="0 0 438 164" role="img"><title>cyl-openplatform · 从接口配置到租户授权，跟踪 API 的每一次调用。</title><style>text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#17233a}
+.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.1px}</style>
+<rect x="1" y="1" width="436" height="162" rx="13" fill="#ffffff" stroke="#d4dfeb"/>
+<rect x="21" y="14" width="105.6" height="23" rx="11.5" fill="#e8f4fb" stroke="#d4dfeb"/><text x="31" y="30" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#147bb2">API GATEWAY</text>
+<text x="415" y="30" font-size="13" font-weight="600" class="mono" text-anchor="end" style="fill:#43546f">★ 2    ⑂ 0</text>
+<rect x="21" y="48" width="3" height="20" rx="2" fill="#147f74"/>
+<text x="32" y="65" font-size="18" font-weight="670" class="mono" text-anchor="start" style="fill:#17233a">cyl-openplatform</text>
+<text x="415" y="65" font-size="18" font-weight="400" class="" text-anchor="end" style="fill:#5a6e89">↗</text>
+<text x="21" y="99" font-size="14" font-weight="400" class="" text-anchor="start" style="fill:#43546f">从接口配置到租户授权，跟踪 API 的每一次调用。</text>
+<path d="M21 125L417 125" stroke="#d4dfeb"/>
+<circle cx="25" cy="145" r="4" fill="#b76d38"/>
+<text x="36" y="149" font-size="13" font-weight="620" class="mono" text-anchor="start" style="fill:#17233a">Java</text>
+<text x="416" y="149" font-size="12" font-weight="400" class="" text-anchor="end" style="fill:#5a6e89">更新 2026-10</text>
+</svg>

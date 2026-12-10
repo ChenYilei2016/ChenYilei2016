@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="138" viewBox="0 0 900 138" role="img"><title>核心技术栈</title><style>text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#e7eef9}
+.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.1px}</style>
+<rect x="1" y="1" width="898" height="136" rx="13" fill="#101925" stroke="#324258"/>
+<rect x="15" y="14" width="282" height="110" rx="9" fill="#101925" stroke="#324258"/>
+<text x="29" y="40" font-size="12" font-weight="650" class="mono cap" text-anchor="start" style="fill:#72caff">BACKEND</text>
+<text x="29" y="59" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#9cacc2">后端工程</text>
+<path d="M29 69L282 69" stroke="#324258"/>
+<rect x="29" y="81" width="56" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="38" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="46" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">Java</text>
+<rect x="92" y="81" width="112" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="101" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="109" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">Spring Boot</text>
+<rect x="309" y="14" width="282" height="110" rx="9" fill="#101925" stroke="#324258"/>
+<text x="323" y="40" font-size="12" font-weight="650" class="mono cap" text-anchor="start" style="fill:#72caff">DATA</text>
+<text x="323" y="59" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#9cacc2">数据存储</text>
+<path d="M323 69L576 69" stroke="#324258"/>
+<rect x="323" y="81" width="48" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="332" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="340" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">SQL</text>
+<rect x="378" y="81" width="64" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="387" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="395" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">MySQL</text>
+<rect x="449" y="81" width="64" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="458" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="466" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">Redis</text>
+<rect x="603" y="14" width="282" height="110" rx="9" fill="#101925" stroke="#324258"/>
+<text x="617" y="40" font-size="12" font-weight="650" class="mono cap" text-anchor="start" style="fill:#72caff">TOOLING</text>
+<text x="617" y="59" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#9cacc2">工具与游戏</text>
+<path d="M617 69L870 69" stroke="#324258"/>
+<rect x="617" y="81" width="56" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="626" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="634" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">IDEA</text>
+<rect x="680" y="81" width="40" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="689" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="697" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">Qt</text>
+<rect x="727" y="81" width="48" height="25" rx="6" fill="#162130" stroke="#324258"/>
+<circle cx="736" cy="94" r="2.5" fill="#65d6bc"/>
+<text x="744" y="98" font-size="12" font-weight="400" class="mono" text-anchor="start" style="fill:#e7eef9">C++</text>
+</svg>

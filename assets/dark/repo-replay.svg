@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="164" viewBox="0 0 438 164" role="img"><title>cyl-bili-replay-submit · 将 B 站录像回放按两小时分片并投稿。</title><style>text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#e7eef9}
+.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.1px}</style>
+<rect x="1" y="1" width="436" height="162" rx="13" fill="#101925" stroke="#324258"/>
+<rect x="21" y="14" width="105.6" height="23" rx="11.5" fill="#193248" stroke="#324258"/><text x="31" y="30" font-size="11" font-weight="650" class="mono" text-anchor="start" style="fill:#72caff">VIDEO TOOLS</text>
+<text x="415" y="30" font-size="13" font-weight="600" class="mono" text-anchor="end" style="fill:#bfcee1">★ 1    ⑂ 0</text>
+<rect x="21" y="48" width="3" height="20" rx="2" fill="#65d6bc"/>
+<text x="32" y="65" font-size="17" font-weight="670" class="mono" text-anchor="start" style="fill:#e7eef9">cyl-bili-replay-submit</text>
+<text x="415" y="65" font-size="18" font-weight="400" class="" text-anchor="end" style="fill:#9cacc2">↗</text>
+<text x="21" y="99" font-size="14" font-weight="400" class="" text-anchor="start" style="fill:#bfcee1">将 B 站录像回放按两小时分片并投稿。</text>
+<path d="M21 125L417 125" stroke="#324258"/>
+<circle cx="25" cy="145" r="4" fill="#dab535"/>
+<text x="36" y="149" font-size="13" font-weight="620" class="mono" text-anchor="start" style="fill:#e7eef9">JavaScript</text>
+<text x="416" y="149" font-size="12" font-weight="400" class="" text-anchor="end" style="fill:#9cacc2">更新 2026-10</text>
+</svg>

@@ -16,6 +16,8 @@ fragment Card on Repository {
   nameWithOwner
   isPrivate
   isFork
+  pushedAt
+  forkCount
   stargazerCount
   primaryLanguage { name }
 }
