@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from hashlib import sha256
 from html import escape
 from itertools import groupby
 from pathlib import Path
@@ -356,7 +357,12 @@ ASSET_URL = "https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/
 
 def picture(name, alt, width="99%", mobile=False):
     def url(theme, variant):
-        return f"{ASSET_URL}/{theme}/{name}{variant}.svg"
+        path = f"{theme}/{name}{variant}.svg"
+        src = f"{ASSET_URL}/{path}"
+        if name == "cover":
+            digest = sha256((ASSETS / path).read_bytes()).hexdigest()[:12]
+            return f"{src}?v={digest}"
+        return src
 
     sources = ""
     if mobile:
