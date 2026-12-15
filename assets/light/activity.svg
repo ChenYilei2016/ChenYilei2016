@@ -19,6 +19,6 @@
 <text x="160" y="209" font-size="18" font-weight="650" class="mono" text-anchor="start" style="fill:#147f74">24 天</text>
 <text x="160" y="229" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#5a6e89">最长连续活跃</text>
 <path d="M287 195L287 229" stroke="#d4dfeb"/>
-<text x="297" y="209" font-size="18" font-weight="650" class="mono" text-anchor="start" style="fill:#17233a">24 天</text>
+<text x="297" y="209" font-size="18" font-weight="650" class="mono" text-anchor="start" style="fill:#17233a">0 天</text>
 <text x="297" y="229" font-size="12" font-weight="400" class="" text-anchor="start" style="fill:#5a6e89">当前连续活跃</text>
 </svg>
