@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/dark/cover-mobile.svg?v=23df6a334756"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/light/cover-mobile.svg?v=8d69cb071f49"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/dark/cover.svg?v=064ccf9bb637"><img width="99%" alt="ChenYilei2016 · 前阿里 Java 开发，AI 重度病友。" src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/light/cover.svg?v=f94223121f0f"></picture></p>
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/dark/cover-mobile.svg?v=826e0090f311"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/light/cover-mobile.svg?v=6b62598cb2e2"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/dark/cover.svg?v=4235558b67b6"><img width="99%" alt="ChenYilei2016 · 前阿里 Java 开发，AI 重度病友。" src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/light/cover.svg?v=f8c25e60d6a1"></picture></p>
 
 <p align="center"><a href="#activity">工程数据</a> &nbsp;·&nbsp; <a href="#projects">精选项目</a> &nbsp;·&nbsp; <a href="#stack">核心技术栈</a> &nbsp;·&nbsp; <a href="#calendar">年度贡献轨迹</a></p>
 
@@ -33,4 +33,4 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/dark/contributions.svg"><img width="99%" alt="年度贡献贪吃蛇" src="https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets/light/contributions.svg"></picture></p>
 
-<p align="center"><sub>数据更新于 2026-12-18 · <a href="https://github.com/ChenYilei2016/ChenYilei2016/actions/workflows/contributions.yml">查看更新记录</a></sub></p>
+<p align="center"><sub>数据更新于 2026-12-19 · <a href="https://github.com/ChenYilei2016/ChenYilei2016/actions/workflows/contributions.yml">查看更新记录</a></sub></p>
