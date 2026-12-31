@@ -1,465 +1,308 @@
-"""Build the profile README and its illustrations from one public GitHub snapshot."""
+"""Build the GitHub profile and a local preview from the same public snapshot."""
 
 import argparse
 import json
 from collections import Counter
 from hashlib import sha256
 from html import escape
-from itertools import groupby
 from pathlib import Path
 
 from contributions import CalendarParser
 from contributions import render as snake
+from visuals import ASSETS, PALETTES, icon, line, save, text
 
-ASSETS = Path("assets")
 PROFILE_BIO = "前阿里 Java 开发，AI 重度病友。"
 PROJECTS = {
-    "console": ("JVM CONSOLE", "远程运行 Groovy 脚本，查看 Java 服务的运行状态。"),
-    "gateway": ("API GATEWAY", "从接口配置到租户授权，跟踪 API 的每一次调用。"),
-    "plugin": ("IDEA PLUGIN", "在 IntelliJ IDEA 中把 MySQL 建表语句转换为 H2。"),
-    "game": ("NETWORK GAME", "用 C++ 和 Qt 构建的多人联网坦克游戏。"),
-    "replay": ("VIDEO TOOLS", "将 B 站录像回放按两小时分片并投稿。"),
-    "context": ("BROWSER TOOLS", "在 X 的通知和回复中查看对话上下文。"),
+    "console": (
+        "Maintain Console",
+        "远程运行 Groovy 脚本，查看 Java 服务状态。",
+        "terminal",
+        "blue",
+    ),
+    "gateway": (
+        "CYL Open Platform",
+        "配置、发布 API，管理租户权限并追踪调用。",
+        "blocks",
+        "teal",
+    ),
+    "plugin": (
+        "MySQL2H2 Plus",
+        "在 IDEA 里将 MySQL 建表语句转换为 H2。",
+        "database",
+        "orange",
+    ),
+    "game": ("MyTankWar", "用 C++ 和 Qt 实现多人联网坦克对战。", "gamepad-2", "green"),
+    "replay": (
+        "Bili Replay Submit",
+        "把 B 站直播回放按两小时切片并自动投稿。",
+        "video",
+        "pink",
+    ),
+    "context": (
+        "X Reply Context",
+        "在 X 的通知和回复里查看对话上下文。",
+        "messages-square",
+        "blue",
+    ),
 }
-COLORS = {"Java": "#b76d38", "C++": "#417bb6", "JavaScript": "#dab535"}
-PALETTES = {
-    "light": {
-        "bg": "#ffffff",
-        "ink": "#17233a",
-        "sub": "#43546f",
-        "muted": "#5a6e89",
-        "line": "#d4dfeb",
-        "panel": "#f6f9fd",
-        "accent": "#147bb2",
-        "teal": "#147f74",
-        "warm": "#b96b0f",
-        "tint": "#e8f4fb",
-        "glow": "#e6f4f8",
-    },
-    "dark": {
-        "bg": "#101925",
-        "ink": "#e7eef9",
-        "sub": "#bfcee1",
-        "muted": "#9cacc2",
-        "line": "#324258",
-        "panel": "#162130",
-        "accent": "#72caff",
-        "teal": "#65d6bc",
-        "warm": "#f7b76a",
-        "tint": "#193248",
-        "glow": "#183143",
-    },
-}
-STYLE = """text{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:var(--ink)}
-.mono{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.cap{letter-spacing:1.1px}"""
+LANGUAGES = {"Java": "#c67a43", "C++": "#3178c6", "JavaScript": "#e7b530"}
+TOOLS = [
+    ("java", "Java"),
+    ("spring", "Spring Boot"),
+    ("mysql", "MySQL"),
+    ("redis", "Redis"),
+    ("intellij-idea", "IDEA"),
+    ("javascript", "JavaScript"),
+    ("c-plusplus", "C++"),
+    ("qt", "Qt"),
+]
+ASSET_URL = "https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets"
 
 
-def label(x, y, value, size=14, color="ink", weight=400, css="", end=False):
-    return (
-        f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" class="{css}" '
-        f'text-anchor="{"end" if end else "start"}" style="fill:var(--{color})">{escape(str(value))}</text>'
-    )
-
-
-def rect(x, y, w, h, fill="bg", radius=0, border=None):
-    stroke = f' stroke="var(--{border})"' if border else ""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="var(--{fill})"{stroke}/>'
-
-
-def frame(w, h):
-    return rect(1, 1, w - 2, h - 2, "bg", 13, "line")
-
-
-def rule(x, y, x2, y2):
-    return f'<path d="M{x} {y}L{x2} {y2}" stroke="var(--line)"/>'
-
-
-def dot(x, y, color, radius=3):
-    return f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}"/>'
-
-
-def save(name, w, h, title, shapes):
-    markup = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
-        f"<title>{escape(title)}</title><style>{STYLE}</style>\n"
-        + "\n".join(shapes)
-        + "\n</svg>\n"
-    )
-
-    for theme, palette in PALETTES.items():
-        themed = markup
-        for token, value in palette.items():
-            themed = themed.replace(f"var(--{token})", value)
-        (ASSETS / theme / f"{name}.svg").write_text(themed)
-
-
-def pill(x, y, name, width, color="accent", height=23):
-    return rect(x, y, width, height, "tint", height / 2, "line") + label(
-        x + 10, y + height - 7, name, 11, color, 650, "mono"
-    )
-
-
-def cover(user, metrics, end, mobile=False):
-    w, h = (440, 290) if mobile else (900, 260)
-    x = 22 if mobile else 36
-    sx, sy, sw, sh = (18, 162, 404, 110) if mobile else (553, 24, 321, 212)
-    shapes = [
-        (
-            '<defs><linearGradient id="wash" x2="1" y2=".5"><stop stop-color="var(--bg)"/><stop offset=".58" stop-color="var(--panel)"/><stop offset="1" stop-color="var(--glow)"/></linearGradient>'
-            '<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="var(--muted)" opacity=".22"/></pattern></defs>'
-        ),
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="15" fill="url(#wash)" stroke="var(--line)"/>',
-        f'<rect x="{w // 2}" y="5" width="{w // 2 - 8}" height="{h - 10}" rx="12" fill="url(#dots)"/>',
-        dot(x + 3, 26 if mobile else 40, "var(--teal)"),
-        label(
-            x + 15,
-            30 if mobile else 44,
-            f"GITHUB   ·   SINCE {user['createdAt'][:4]}",
-            11,
-            "muted",
-            650,
-            "mono cap",
-        ),
-        label(
-            x, 72 if mobile else 106, user["login"], 37 if mobile else 45, weight=690
-        ),
-        label(
-            x,
-            103 if mobile else 145,
-            PROFILE_BIO,
-            15 if mobile else 18,
-            weight=650,
-        ),
+def skyline(days):
+    """Project the last 15 weeks of activity into seven rows of isometric tiles."""
+    fills = [
+        ("#1c345d", "#12284b", "#142042", 3),
+        ("#3565db", "#234cb9", "#1d3888", 12),
+        ("#459fff", "#2563e0", "#2249aa", 24),
+        ("#50d9f2", "#1f9de8", "#1861ce", 39),
+        ("#aeffed", "#38dccf", "#1699ca", 57),
     ]
-    if not mobile:
-        shapes.append(
-            label(x, 174, "后端工程 · API 开放平台 · IDE 插件 · 游戏开发", 14, "sub")
+    parts = ["<defs>"]
+    for level, (top, left, right, h) in enumerate(fills):
+        parts.append(
+            f'<g id="level{level}" stroke="#87c8ff" stroke-opacity=".2" stroke-width=".6">'
+            f'<path d="M-18 {-h}l18 7.5V7.5l-18 -7.5Z" fill="{left}"/>'
+            f'<path d="M18 {-h}l-18 7.5V7.5l18 -7.5Z" fill="{right}"/>'
+            f'<path d="M-18 {-h}l18 -7.5 18 7.5 -18 7.5Z" fill="{top}"/></g>'
         )
-    px = x
-    for name, width in [("Java", 56), ("API", 47), ("IDE Tools", 90), ("C++", 51)]:
-        shapes.append(pill(px, 117 if mobile else 199, name, width))
-        px += width + 8
-    shapes += [
-        rect(sx, sy, sw, sh, "bg", 11, "line"),
-        label(sx + 15, sy + 22, "GITHUB METRICS", 11, "muted", 650, "mono cap"),
-        label(sx + sw - 15, sy + 22, end.isoformat(), 10, "muted", 500, "mono", True),
-        rule(sx + 14, sy + 33, sx + sw - 14, sy + 33),
-    ]
-    for i, (num, title, color) in enumerate(metrics):
-        cx = sx + 15 + (i if mobile else i % 2) * (97 if mobile else 150)
-        cy = sy + 63 + (0 if mobile else i // 2 * 63)
-        shapes += [
-            label(cx, cy, num, 23 if mobile else 25, color, 700, "mono"),
-            label(cx, cy + 19, title, 12, "sub"),
-        ]
-    if not mobile:
-        shapes += [
-            rule(sx + 155, sy + 45, sx + 155, sy + 158),
-            rule(sx + 14, sy + 96, sx + sw - 14, sy + 96),
-            rule(sx + 14, sy + 173, sx + sw - 14, sy + 173),
-            label(
-                sx + 15,
-                sy + 194,
-                f"{user['repositories']['totalCount']} PUBLIC REPOSITORIES",
-                10,
-                "muted",
-                550,
-                "mono",
-            ),
-        ]
-    save(
-        "cover-mobile" if mobile else "cover",
-        w,
-        h,
-        user["login"] + " · 开发者主页",
-        shapes,
-    )
-
-
-def stat_panel(tag, title, number, unit):
-    return [
-        frame(438, 244),
-        dot(23, 25, "var(--accent)"),
-        label(33, 29, tag, 11, "muted", 650, "mono cap"),
-        label(417, 29, title, 12, "muted", 550, end=True),
-        label(20, 76, number, 36, weight=700, css="mono"),
-        label(26 + 22 * len(str(number)), 73, unit, 14, "sub"),
-    ]
-
-
-def stat_footer(values):
-    shapes = [rule(20, 182, 418, 182)]
-    for i, (value, title) in enumerate(values):
-        x = 23 + i * 137
-        if i:
-            shapes.append(rule(x - 10, 195, x - 10, 229))
-        shapes.extend(
-            [
-                label(x, 209, value, 18, "teal" if i == 1 else "ink", 650, "mono"),
-                label(x, 229, title, 12, "muted"),
-            ]
-        )
-    return shapes
-
-
-def activity_chart(days):
+    parts.append("</defs>")
     dates = sorted(days)
-    flags = [bool(days[d]) for d in dates]
-    weeks = [
-        sum(bool(days[d]) for d in group)
-        for _, group in groupby(dates, key=lambda d: d.isocalendar()[:2])
-    ]
-    runs = [sum(1 for _ in group) for active, group in groupby(flags) if active]
-    streak = max(runs, default=0)
-    current = next(
-        (i for i, active in enumerate(reversed(flags)) if not active), len(flags)
+    # Render the back row first; align the current week to Sunday like GitHub's grid.
+    last = dates[-1]
+    for col in reversed(range(15)):
+        for row in range(7):
+            offset = (14 - col) * 7 + (last.weekday() + 1) % 7 - row
+            if offset < 0:
+                continue
+            level = days[dates[-offset - 1]]
+            x, y = 444 + (col + row) * 20, 155 + (row - col) * 8.5
+            parts.append(f'<use href="#level{level}" x="{x}" y="{y}"/>')
+    return "".join(parts)
+
+
+def cover(user, repos, days, mobile):
+    width, height = (372, 172) if mobile else (900, 188)
+    x = 19 if mobile else 32
+    art = (
+        "translate(79 17) scale(.33 .35)" if mobile else "translate(24 33) scale(1 .68)"
     )
-    shapes = stat_panel("ACTIVITY", "近一年公开记录", sum(flags), "个活跃日")
-    shapes += [rect(20, 92, 398, 75, "panel", 8, "line")]
-    for y in (114, 137):
+    shapes = [
+        f"""<defs>
+<linearGradient id="sky"><stop stop-color="#0b172c"/><stop offset="1" stop-color="#102c56"/></linearGradient>
+<linearGradient id="fade"><stop offset="{".61" if mobile else ".32"}" stop-color="#0b172c"/><stop offset="{".75" if mobile else ".57"}" stop-color="#0b172c" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="40" height="17" patternUnits="userSpaceOnUse"><path d="M0 0L40 17M0 17L40 0" fill="none" stroke="#7dbbff" stroke-opacity=".15" stroke-width=".7"/></pattern>
+<clipPath id="bounds"><rect width="{width}" height="{height}" rx="12"/></clipPath></defs>
+<g clip-path="url(#bounds)"><rect width="100%" height="100%" fill="url(#sky)"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g transform="{art}">{skyline(days)}</g>
+<rect width="100%" height="100%" fill="url(#fade)"/></g>""",
+        '<g style="--ink:#f9fbff;--sub:#d5e4fa;--muted:#b1c7e4">',
+        text(
+            x,
+            47 if mobile else 64,
+            user["login"],
+            30 if mobile else 45,
+            weight=600,
+            spacing=-1.25,
+        ),
+        text(x, 79 if mobile else 103, PROFILE_BIO, 16 if mobile else 19, "sub"),
+    ]
+    stats = [
+        (user["repositories"]["totalCount"], "公开仓库"),
+        (sum(r["stargazerCount"] for r in repos), "精选项目获星"),
+        (user["followers"]["totalCount"], "关注者"),
+    ]
+    for index, (value, name) in enumerate(stats):
+        cx = x + (0, 106, 235)[index] if mobile else x + (0, 139, 308)[index]
+        if mobile:
+            shapes.append(text(cx, 126, value, 21, weight=550))
+            shapes.append(text(cx, 151, name, 14, "muted"))
+        else:
+            shapes.append(
+                f'<text x="{cx}" y="157" font-size="24" font-weight="550" fill="var(--ink)">{value}'
+                f'<tspan dx="8" font-size="15" font-weight="400" fill="var(--muted)">{name}</tspan></text>'
+            )
+    shapes.append("</g>")
+    mobile_columns = (0, 92, 212, 304)
+    for i, (key, name) in enumerate(TOOLS):
+        if mobile:
+            tx, ty, size = mobile_columns[i % 4], height + 14 + (i // 4) * 34, 20
+        else:
+            tx = (5, 107, 266, 397, 511, 614, 765, 846)[i]
+            ty, size = height + 18, 24
+        if key in ("java", "mysql"):
+            shapes.append(
+                f'<rect x="{tx - 1}" y="{ty - 1}" width="{size + 2}" height="{size + 2}" rx="4" fill="#fff"/>'
+            )
+        shapes.append(icon(key, tx, ty, size))
         shapes.append(
-            f'<path d="M27 {y}h382" stroke="var(--line)" stroke-dasharray="3 5"/>'
+            text(
+                tx + size + 6,
+                ty + (15 if mobile else 18),
+                name,
+                14 if mobile else 16,
+                weight=500,
+            )
         )
-    points = [
-        (27 + 382 * i / max(1, len(weeks) - 1), 158 - 57 * v / 7)
-        for i, v in enumerate(weeks)
-    ]
-    coords = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    shapes += [
-        f'<polygon points="27,158 {coords} 409,158" fill="var(--accent)" opacity=".11"/>',
-        f'<polyline points="{coords}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>',
-        dot(*points[-1], "var(--teal)", 3),
-    ]
-    shapes += stat_footer(
-        [
-            (f"{max(weeks)} 天", "单周峰值"),
-            (f"{streak} 天", "最长连续活跃"),
-            (f"{current} 天", "当前连续活跃"),
-        ]
+    save(
+        "cover",
+        width,
+        height + (73 if mobile else 48),
+        user["login"] + " · " + PROFILE_BIO,
+        shapes,
+        mobile,
     )
-    save("activity", 438, 244, "近一年活跃日，折线按周统计", shapes)
-    return streak
 
 
 def language(repo):
     return (repo["primaryLanguage"] or {}).get("name", "未标注")
 
 
-def language_chart(repos):
-    counts = Counter(language(r) for r in repos)
-    shapes = stat_panel("LANGUAGES", "精选项目主语言", len(counts), "种语言")
-    x = 21
-    for i, (lang, count) in enumerate(counts.most_common()):
-        color = COLORS.get(lang, "#8092a5")
-        span = 396 * count / len(repos)
-        shapes.append(
-            f'<rect x="{x:.1f}" y="92" width="{max(1, span - 2):.1f}" height="11" rx="2" fill="{color}"/>'
-        )
-        x += span
-        col, row = i % 2, i // 2
-        shapes += [
-            dot(24 + col * 202, 125 + row * 21, color, 4),
-            label(34 + col * 202, 130 + row * 21, lang, 13, weight=600),
-            label(
-                202 + col * 202,
-                130 + row * 21,
-                f"{count / len(repos):.0%}",
-                12,
-                "muted",
-                550,
-                "mono",
-                True,
-            ),
-        ]
-    shapes += stat_footer(
-        [
-            (sum(r["stargazerCount"] for r in repos), "精选项目 Stars"),
-            (sum(r["forkCount"] for r in repos), "精选项目 Forks"),
-            (len(repos), "精选仓库"),
-        ]
-    )
-    save("languages", 438, 244, "精选项目语言分布和仓库统计", shapes)
-
-
-def card(key, repo):
-    tag, desc = PROJECTS[key]
-    name = repo["nameWithOwner"].split("/")[1]
+def project_row(key, repo, mobile):
+    title, desc, glyph, color = PROJECTS[key]
+    width, height = (372, 106) if mobile else (900, 82)
     lang = language(repo)
+    bx, by, side = (0, 13, 34) if mobile else (4, 17, 48)
+    glyph_size = 20 if mobile else 26
+    inset = (side - glyph_size) // 2
     shapes = [
-        frame(438, 164),
-        pill(21, 14, tag, len(tag) * 7.6 + 22),
-        label(
-            415,
-            30,
-            f"★ {repo['stargazerCount']}    ⑂ {repo['forkCount']}",
-            13,
-            "sub",
-            600,
-            "mono",
-            True,
+        line(0, 0.5, width, 0.5),
+        f'<rect x="{bx}" y="{by}" width="{side}" height="{side}" rx="9" fill="var(--{color})" opacity=".11"/>',
+        icon("ui-" + glyph, bx + inset, by + inset, glyph_size, color),
+        text(
+            45 if mobile else 69,
+            36 if mobile else 34,
+            title,
+            18 if mobile else 20,
+            weight=600,
+            spacing=-0.45,
         ),
-        rect(21, 48, 3, 20, "teal", 2),
-        label(32, 65, name, 18 if len(name) < 22 else 17, weight=670, css="mono"),
-        label(415, 65, "↗", 18, "muted", end=True),
-        label(21, 99, desc, 14, "sub"),
-        rule(21, 125, 417, 125),
-        dot(25, 145, COLORS.get(lang, "#8493a2"), 4),
-        label(36, 149, lang, 13, weight=620, css="mono"),
-        label(416, 149, "更新 " + repo["pushedAt"][:7], 12, "muted", end=True),
+        text(
+            0 if mobile else 69, 66 if mobile else 61, desc, 15 if mobile else 16, "sub"
+        ),
+        icon("ui-arrow-up-right", width - 23, 21 if mobile else 31, 19),
     ]
-    save("repo-" + key, 438, 164, name + " · " + desc, shapes)
+    cy = 90 if mobile else 46
+    lx = 4 if mobile else 500
+    shapes += [
+        f'<circle cx="{lx}" cy="{cy - 5}" r="4.5" fill="{LANGUAGES.get(lang, "#7f93a8")}"/>',
+        text(lx + 12, cy, lang, 13 if mobile else 15, "sub"),
+    ]
+    for symbol, field, x in [
+        ("star", "stargazerCount", 120 if mobile else 630),
+        ("git-fork", "forkCount", 187 if mobile else 710),
+    ]:
+        shapes += [
+            icon("ui-" + symbol, x, cy - 13, 16),
+            text(x + 22, cy, repo[field], 14 if mobile else 15, "sub", 500),
+        ]
+    shapes.append(
+        text(
+            368 if mobile else 849,
+            cy,
+            repo["pushedAt"][:7],
+            13 if mobile else 14,
+            "muted",
+            anchor="end",
+        )
+    )
+    save("repo-" + key, width, height, title + " · " + desc, shapes, mobile)
 
 
-def section(key, title, tag):
-    width = 24 + len(tag) * 7.6
-    save(
-        "section-" + key,
-        900,
-        33,
-        title,
-        [
-            pill(1, 5, tag, width),
-            label(width + 14, 23, title, 17, weight=660),
-            rule(width + 31 + len(title) * 17, 17, 897, 17),
-        ],
+def picture(name, alt):
+    def url(theme, variant=""):
+        path = f"{theme}/{name}{variant}.svg"
+        version = sha256((ASSETS / path).read_bytes()).hexdigest()[:10]
+        return f"{ASSET_URL}/{path}?v={version}"
+
+    loading = ' loading="lazy"' if name == "contributions" else ""
+    return (
+        "<picture>"
+        f'<source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="{url("dark", "-mobile")}">'
+        f'<source media="(max-width: 620px)" srcset="{url("light", "-mobile")}">'
+        f'<source media="(prefers-color-scheme: dark)" srcset="{url("dark")}">'
+        f'<img width="100%"{loading} alt="{escape(alt, quote=True)}" src="{url("light")}"></picture>'
     )
 
 
-def stack():
-    groups = [
-        ("BACKEND", "后端工程", ["Java", "Spring Boot"]),
-        ("DATA", "数据存储", ["SQL", "MySQL", "Redis"]),
-        ("TOOLING", "工具与游戏", ["IDEA", "Qt", "C++"]),
-    ]
-    shapes = [frame(900, 138)]
-    for i, (tag, title, items) in enumerate(groups):
-        x = 15 + i * 294
-        shapes += [
-            rect(x, 14, 282, 110, "bg", 9, "line"),
-            label(x + 14, 40, tag, 12, "accent", 650, "mono cap"),
-            label(x + 14, 59, title, 12, "muted"),
-            rule(x + 14, 69, x + 267, 69),
-        ]
-        px = x + 14
-        for item in items:
-            width = len(item) * 8 + 24
-            shapes += [
-                rect(px, 81, width, 25, "panel", 6, "line"),
-                dot(px + 9, 94, "var(--teal)", 2.5),
-                label(px + 17, 98, item, 12, css="mono"),
-            ]
-            px += width + 7
-    save("stack", 900, 138, "核心技术栈", shapes)
+def profile_html(user, repos, days):
+    rows = []
+    for key, repo in repos.items():
+        title, desc, _, _ = PROJECTS[key]
+        alt = f"{title} · {desc} {language(repo)} · {repo['stargazerCount']} Stars · {repo['forkCount']} Forks"
+        image = picture("repo-" + key, alt)
+        rows.append(f'<a href="https://github.com/{repo["nameWithOwner"]}">{image}</a>')
 
-
-ASSET_URL = "https://raw.githubusercontent.com/ChenYilei2016/ChenYilei2016/main/assets"
-
-
-def picture(name, alt, width="99%", mobile=False):
-    def url(theme, variant):
-        path = f"{theme}/{name}{variant}.svg"
-        src = f"{ASSET_URL}/{path}"
-        if name == "cover":
-            digest = sha256((ASSETS / path).read_bytes()).hexdigest()[:12]
-            return f"{src}?v={digest}"
-        return src
-
-    sources = ""
-    if mobile:
-        sources = (
-            f'<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{url("dark", "-mobile")}">'
-            f'<source media="(max-width: 600px)" srcset="{url("light", "-mobile")}">'
-        )
+    counts = Counter(language(r) for r in repos.values())
+    summary = "、".join(f"{lang} {n} 个" for lang, n in counts.most_common())
+    forks = sum(repo["forkCount"] for repo in repos.values())
+    base = f"https://github.com/{user['login']}"
+    cover_alt = (
+        f"{user['login']} · {PROFILE_BIO} "
+        + "、".join(name for _, name in TOOLS)
+        + "，右图为近 15 周的 GitHub 贡献。"
+    )
     return (
-        f'<picture>{sources}<source media="(prefers-color-scheme: dark)" srcset="{url("dark", "")}">'
-        f'<img width="{width}" alt="{escape(alt, quote=True)}" src="{url("light", "")}"></picture>'
+        "\n\n".join(
+            [
+                f'<p id="stack">{picture("cover", cover_alt)}</p>',
+                '<h3 id="projects">精选开源项目</h3>',
+                "<p>" + "\n".join(rows) + "</p>",
+                (
+                    "<details><summary>更多项目与统计</summary>\n"
+                    f"<p>精选项目按主语言统计，{summary}，共 {forks} 次 Fork。</p>\n"
+                    f'<ul><li><a href="{base}/extension-spi">extension-spi</a> · Java SPI 扩展工具</li>\n'
+                    f'<li><a href="{base}/amazon-advertiser-client-sdk-java">amazon-advertiser-client-sdk-java</a> · Amazon Ads Java SDK</li></ul>\n'
+                    "</details>"
+                ),
+                '<h3 id="activity">年度贡献</h3>',
+                f'<p id="calendar">{picture("contributions", "近一年公开贡献日历")}</p>',
+                (
+                    f"<p><sub>{user['createdAt'][:4]} 年加入 GitHub · "
+                    f'<a href="{base}/{user["login"]}/actions/workflows/contributions.yml">更新于 {max(days)}</a>'
+                    ' · <a href="assets/icons/NOTICE.md">素材说明</a></sub></p>'
+                ),
+            ]
+        )
+        + "\n"
     )
 
 
 def build(user, days):
-    for theme in PALETTES:
-        directory = ASSETS / theme
-        directory.mkdir(exist_ok=True)
-        (directory / "contributions.svg").write_text(snake(days, dark=theme == "dark"))
     repos = {
-        k: user[k]
-        for k in PROJECTS
-        if user.get(k) and not user[k]["isPrivate"] and not user[k]["isFork"]
+        key: user[key]
+        for key in PROJECTS
+        if user.get(key) and not user[key]["isPrivate"] and not user[key]["isFork"]
     }
-    streak = activity_chart(days)
-    metrics = [
-        (sum(bool(v) for v in days.values()), "年度活跃日", "accent"),
-        (sum(r["stargazerCount"] for r in repos.values()), "精选项目 Stars", "warm"),
-        (f"{streak} 天", "最长连续活跃", "teal"),
-        (user["followers"]["totalCount"], "关注者", "sub"),
-    ]
     for mobile in (False, True):
-        cover(user, metrics, max(days), mobile)
-    language_chart(repos.values())
-    for k, r in repos.items():
-        card(k, r)
-    stack()
-    sections = [
-        ("activity", "工程数据与语言分布", "METRICS"),
-        ("projects", "精选开源项目", "PROJECTS"),
-        ("stack", "核心技术栈", "TOOLKIT"),
-        ("calendar", "年度贡献轨迹", "CALENDAR"),
-    ]
-    for key, title, tag in sections:
-        section(key, title, tag)
-
-    def row(*items):
-        return '<p align="center">' + " ".join(items) + "</p>"
-
-    def heading(i):
-        key, title, _ = sections[i]
-        return f'<a name="{key}"></a>\n' + row(picture("section-" + key, title))
-
-    readme = [
-        row(picture("cover", user["login"] + " · " + PROFILE_BIO, mobile=True)),
-        row(
-            " &nbsp;·&nbsp; ".join(
-                f'<a href="#{key}">{title}</a>'
-                for key, title in [
-                    ("activity", "工程数据"),
-                    ("projects", "精选项目"),
-                    ("stack", "核心技术栈"),
-                    ("calendar", "年度贡献轨迹"),
-                ]
+        for theme in PALETTES:
+            path = (
+                ASSETS
+                / theme
+                / ("contributions-mobile.svg" if mobile else "contributions.svg")
             )
-        ),
-        heading(0),
-        row(
-            picture("activity", "公开贡献活跃度", "49%"),
-            picture("languages", "精选项目语言分布", "49%"),
-        ),
-        heading(1),
-    ]
-    cards = [
-        f'<a href="https://github.com/{r["nameWithOwner"]}">'
-        + picture("repo-" + k, r["nameWithOwner"] + " · " + PROJECTS[k][1], "49%")
-        + "</a>"
-        for k, r in repos.items()
-    ]
-    readme.extend(row(*cards[i : i + 2]) for i in range(0, len(cards), 2))
-    readme.extend(
-        [
-            (
-                "<details><summary>更多开源项目</summary>\n\n"
-                "- [extension-spi](https://github.com/ChenYilei2016/extension-spi) · Java SPI 扩展工具\n"
-                "- [amazon-advertiser-client-sdk-java](https://github.com/ChenYilei2016/amazon-advertiser-client-sdk-java) · Amazon Ads Java SDK\n\n"
-                "</details>"
-            ),
-            heading(2),
-            row(picture("stack", "Java、数据存储、工具与游戏")),
-            heading(3),
-            row(picture("contributions", "年度贡献贪吃蛇")),
-            row(
-                f'<sub>数据更新于 {max(days).isoformat()} · <a href="https://github.com/ChenYilei2016/ChenYilei2016/actions/workflows/contributions.yml">查看更新记录</a></sub>'
-            ),
-        ]
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(snake(days, dark=theme == "dark", mobile=mobile))
+        cover(user, repos.values(), days, mobile)
+        for key, repo in repos.items():
+            project_row(key, repo, mobile)
+    markup = profile_html(user, repos, days)
+    Path("README.md").write_text(markup)
+    template = Path(__file__).with_name("preview.html").read_text()
+    Path("preview.html").write_text(
+        template.replace("<!-- profile -->", markup.replace(ASSET_URL, "./assets"))
     )
-    Path("README.md").write_text("\n\n".join(readme) + "\n")
 
 
 if __name__ == "__main__":
