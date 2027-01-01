@@ -6,7 +6,7 @@
 <text x="131" y="20" font-size="14" font-weight="400" text-anchor="start" letter-spacing="0" fill="var(--muted)">最长连续</text>
 <text x="131" y="49" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" fill="var(--ink)">24 天</text>
 <text x="255" y="20" font-size="14" font-weight="400" text-anchor="start" letter-spacing="0" fill="var(--muted)">当前连续</text>
-<text x="255" y="49" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" fill="var(--ink)">3 天</text>
+<text x="255" y="49" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" fill="var(--ink)">0 天</text>
 <text x="7" y="76" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" fill="var(--muted)">1月</text>
 <text x="68" y="76" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" fill="var(--muted)">3月</text>
 <text x="122" y="76" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" fill="var(--muted)">5月</text>
@@ -750,5 +750,7 @@
 <rect class="day" x="358.85" y="103.87" width="5.54" height="5.54" rx="1.11" fill="#234d82">
 </rect>
 <rect class="day" x="358.85" y="110.63" width="5.54" height="5.54" rx="1.11" fill="#234d82">
+</rect>
+<rect class="day" x="358.85" y="117.38" width="5.54" height="5.54" rx="1.11" fill="#293647">
 </rect>
 </svg>
